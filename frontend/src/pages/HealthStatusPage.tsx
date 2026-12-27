@@ -30,7 +30,6 @@ export function HealthStatusPage() {
     enabled: livenessQuery.isSuccess,
   });
 
-  const isChecking = livenessQuery.isLoading || readinessQuery.isLoading;
   const connectionFailed = livenessQuery.isError;
   const apiReady =
     livenessQuery.isSuccess &&
@@ -47,8 +46,14 @@ export function HealthStatusPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {isChecking && !connectionFailed ? (
+          {livenessQuery.isLoading ? (
             <p className="text-muted-foreground">Connecting to backend...</p>
+          ) : null}
+
+          {livenessQuery.isSuccess && readinessQuery.isLoading ? (
+            <p className="text-muted-foreground">
+              Checking database and Redis...
+            </p>
           ) : null}
 
           {connectionFailed ? (
@@ -85,9 +90,15 @@ export function HealthStatusPage() {
                 </dl>
               ) : null}
 
-              {apiReady ? (
-                <p className="text-sm text-muted-foreground">
-                  {readinessQuery.data?.message}
+              {readinessQuery.data ? (
+                <p
+                  className={
+                    apiReady
+                      ? "text-sm text-muted-foreground"
+                      : "text-sm text-destructive"
+                  }
+                >
+                  {readinessQuery.data.message}
                 </p>
               ) : null}
             </div>

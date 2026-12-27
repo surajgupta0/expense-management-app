@@ -7,6 +7,8 @@ export async function getLiveness(): Promise<LivenessResponse> {
 }
 
 export async function getReadiness(): Promise<ReadinessResponse> {
-  const response = await api.get<ReadinessResponse>("/health/ready");
+  const response = await api.get<ReadinessResponse>("/health/ready", {
+    validateStatus: (status) => status === 200 || status === 503,
+  });
   return response.data;
 }

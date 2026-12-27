@@ -2,8 +2,8 @@
 ## Expense Management & Smart Bill Splitting Platform
 
 **Source PRD:** [docs/PRD.md](PRD.md)  
-**Backlog version:** 1.0  
-**Status:** Implementation-ready draft pending confirmation of working assumptions  
+**Backlog version:** 1.1  
+**Status:** Working assumptions WA-01 through WA-25 confirmed  
 **Architecture constraint:** Do not change the approved technical architecture.
 
 This backlog converts the PRD into epics, stories, rules, and tests. It does not authorize coding by itself.
@@ -17,7 +17,8 @@ The following gaps were identified before writing stories.
 ### 1.1 Document status
 
 - The PRD is marked **Proposed**. The customer approval block is blank.
-- This conversation treats the PRD as the working product scope, but unresolved items remain.
+- The product owner confirmed working assumptions WA-01 through WA-25 as the MVP decision set.
+- Remaining unresolved items are listed in section 22.
 
 ### 1.2 Current product state
 
@@ -35,7 +36,7 @@ Not implemented:
 
 | ID | Gap | Why it blocks unambiguous implementation |
 |---|---|---|
-| GAP-01 | PRD open decisions 1–10 are unanswered | Permissions, settlements, notifications, and MVP scope stay ambiguous |
+| GAP-01 | PRD open decisions 1–10 were unanswered | Resolved for MVP by confirmed WA-01 through WA-10 |
 | GAP-02 | Detailed role permissions are deferred | Developers cannot infer who may edit, delete, invite, or settle |
 | GAP-03 | Currency, minor units, and rounding are unspecified | Financial accuracy cannot be tested without a rounding policy |
 | GAP-04 | Remainder allocation for equal/percentage/share splits is unspecified | Shares must equal the total, including leftover paise |
@@ -56,7 +57,7 @@ Not implemented:
 | GAP-19 | Timezone for expense dates is unspecified | “Yesterday” and monthly summaries need a clock |
 | GAP-20 | Over-settlement and reverse payments are unspecified | Settlement must not create incorrect balances |
 
-Until stakeholders confirm otherwise, this backlog uses the working assumptions in section 3. Those assumptions are explicit so developers do not invent rules.
+Working assumptions in section 3 are confirmed and are the MVP rules unless a later decision replaces them.
 
 ---
 
@@ -112,7 +113,7 @@ Until stakeholders confirm otherwise, this backlog uses the working assumptions 
 
 ## 3. Working assumptions
 
-These defaults unblock implementation. They remain **unconfirmed** until product owners accept or replace them.
+These defaults were confirmed by the product owner and are the MVP rules.
 
 | ID | Topic | Working assumption |
 |---|---|---|
@@ -1498,23 +1499,25 @@ The MVP is acceptable when:
 
 ## 22. Unresolved requirements
 
-These items still need a product decision. Until then, section 3 assumptions apply.
+WA-01 through WA-25 are confirmed. The following items remain open and do not block the authentication milestone:
 
-1. Confirm or replace WA-01 through WA-25.
-2. Should multiple payers be allowed on one expense?
-3. Should email verification be required before group creation?
-4. Should registered-user invitations send email in MVP?
-5. Should members be allowed to add expenses only, or also add guests?
-6. Should settlement deletion remain available after later settlements exist?
-7. What is the maximum expense amount?
-8. What is the pagination size for expenses, settlements, and activity?
-9. Should archived groups be restorable?
-10. Should a user be able to change email in MVP?
-11. Confirm that custom split is exact-amount split for MVP.
-12. Confirm that receipt attach is Phase 2 despite PRD 6.4.
-13. Confirm INR-only and `Asia/Kolkata` expense dates.
-14. Confirm that Platform Admin is out of MVP.
-15. Confirm PRD customer approval, since the PRD approval block is still blank.
+1. Should settlement deletion remain available after later settlements exist?
+2. What is the maximum expense amount?
+3. What is the pagination size for expenses, settlements, and activity?
+4. Should archived groups be restorable?
+5. Confirm PRD customer approval, since the PRD approval block is still blank.
+
+Resolved by confirmation:
+
+- Multiple payers: no; exactly one payer per expense
+- Email verification: not required in MVP
+- Invitation email: not in MVP
+- Guest management: group admin only
+- Email change: out of MVP
+- Custom split: exact-amount split in MVP
+- Receipt attach: Phase 2
+- Currency and timezone: INR only, `Asia/Kolkata` expense dates
+- Platform Admin console: out of MVP
 
 ---
 

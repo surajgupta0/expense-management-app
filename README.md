@@ -35,7 +35,7 @@ The application is Dockerized for local development.
 
 Health-check details remain in [docs/api-health.md](docs/api-health.md).
 
-The next proposed engineering milestone is user registration and authentication, which is the first Phase 1 MVP capability in the PRD.
+The product backlog working assumptions are confirmed. The next proposed engineering milestone is user registration and authentication, which is the first Phase 1 MVP capability in the PRD.
 
 ## Local development with Docker
 

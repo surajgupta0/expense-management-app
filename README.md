@@ -2,6 +2,8 @@
 
 Production-oriented Splitwise-like expense management application.
 
+Product requirements are documented in [docs/PRD.md](docs/PRD.md).
+
 ## Stack
 
 - Laravel 12 REST API
@@ -22,13 +24,15 @@ Production-oriented Splitwise-like expense management application.
 
 ## Current checkpoint
 
-API connectivity health check.
+API connectivity health check is complete.
 
 - `GET /api/v1/health` confirms the API process is reachable.
 - `GET /api/v1/health/ready` confirms PostgreSQL and Redis are reachable.
 - The frontend home page calls both endpoints and reports connection status.
 
 See [docs/api-health.md](docs/api-health.md) for request and response details.
+
+The next proposed engineering milestone is user registration and authentication, which is the first Phase 1 MVP capability in the PRD.
 
 ## Local development
 
